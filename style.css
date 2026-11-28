@@ -624,3 +624,189 @@ textarea {
   height: 100%;
   border-radius: 20px;
 }
+
+
+/* =====================================================================
+   RESPONSIVE LAYER  (added on top of the original styles)
+   Breakpoints: 1200px (small laptop) · 900px (tablet / phone) · 600px · 380px
+   ===================================================================== */
+
+/* ---------- 1. Base fixes (all screen sizes) ---------- */
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { overflow-x: hidden; }
+.loader { height: 100vh; height: 100dvh; }
+nav .links a:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+/* Sections grow with their content instead of clipping at one screen */
+.about-section   { height: auto; min-height: 100vh; align-items: stretch; }
+.about-img       { height: auto; position: relative; }
+.about-img img   { position: absolute; inset: 0; }
+.about-para      { height: auto; }
+
+.skill-section   { height: auto; min-height: 100vh; padding: 60px 0; }
+.skill-heading   { height: auto; padding-bottom: 0; }
+.skill-container { min-height: 0; gap: clamp(14px, 2.5vh, 24px); }
+.skill-box       { padding: 14px 20px; }
+.skill-title     { align-self: stretch; }
+.skill-title p   { font-size: 18px; }
+.skills          { height: auto; gap: 12px; }
+.skills > div    { height: auto; padding: 8px; border-radius: 16px; }
+.skills > div > img {
+  height: clamp(40px, 7vh, 60px); width: auto; max-width: 90px; object-fit: contain;
+}
+
+.project-section { height: auto; min-height: 100vh; }
+.projects        { height: 72vh; min-height: 380px; }
+
+.contact-section { height: auto; min-height: 100vh; padding: 60px 70px 130px; }
+.contact-section .contact-text,
+.contact-containt { height: auto; }
+.footer          { height: 100px; }
+
+
+/* ---------- 2. Small laptops: 901px – 1200px ---------- */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .left h2 { font-size: 5.5rem; }
+  #float-heading { font-size: 3.6rem; right: 8%; }
+  #float-heading span { font-size: 2.2rem; }
+  .about-para { padding: 30px 32px; }
+  .about-para > div > p { font-size: 18px; }
+  .contact-section { padding-left: 40px; padding-right: 40px; }
+  form { width: 90%; }
+  .skill-title p { font-size: 16px; }
+}
+
+
+/* ---------- 3. Tablet portrait & phones: up to 900px ---------- */
+@media (max-width: 900px) {
+
+  /* Navigation -> floating bar at the bottom */
+  nav {
+    top: auto; bottom: 14px; left: 0; right: 0; height: auto;
+    flex-direction: row; justify-content: center; pointer-events: none;
+  }
+  .links {
+    flex-direction: row; gap: 12px; padding: 8px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(12px);
+    border: 1px solid rgba(128, 127, 127, 0.5); pointer-events: auto;
+  }
+  nav .links a {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    padding: 0; font-size: 18px;
+  }
+
+  /* Hero: text on top, portrait below */
+  .hero-section { height: auto; min-height: 100svh; }
+  .hero-img { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+  .hero-img .hero-contant {
+    order: 1; position: static; height: auto; overflow: visible;
+    flex-direction: column; align-items: flex-start; padding: 70px 24px 0;
+  }
+  .hero-img img {
+    order: 2; position: relative; top: auto; right: auto; transform: none;
+    width: 100%; max-width: 480px; height: auto; margin: 20px auto 0;
+    align-self: center;
+  }
+  .left { padding: 0; position: relative; z-index: 3; }
+  .left .intro { font-size: 16px; }
+  .left h2 { font-size: clamp(4rem, 16vw, 6.5rem); margin-bottom: 12px; }
+  .left p:nth-child(3) { letter-spacing: 1px; font-size: 15px; max-width: 36ch; }
+  .left p br { display: none; }
+  .right {
+    position: absolute; z-index: 0; height: auto; aspect-ratio: 1;
+    width: 88vw; max-width: 520px; left: 6vw; bottom: 0;
+  }
+  #float-heading {
+    bottom: 6%; right: 5%; font-size: clamp(1.8rem, 8vw, 3.4rem);
+    text-align: right; line-height: 1.05;
+  }
+  #float-heading span { font-size: 0.6em; margin-left: 0; }
+
+  /* About */
+  .about-section { flex-direction: column; min-height: 0; }
+  .about-img, .about-para { width: 100%; }
+  .about-img { height: 55vh; min-height: 340px; max-height: 520px; }
+  .about-para { padding: 32px 24px 56px; }
+  .about-para h3 { font-size: 2.2rem; margin-bottom: 24px; }
+  .about-para > div > p { font-size: 16px; line-height: 1.7; text-align: left; margin-bottom: 14px; }
+
+  /* Skills */
+  .skill-section { min-height: 0; padding: 56px 0; }
+  .skill-heading { height: auto; padding: 0 24px; }
+  .skill-heading h3 { font-size: 2rem; margin-bottom: 20px; }
+  .skill-container { width: calc(100% - 32px); min-height: 0; gap: 16px; }
+  .skill-box { height: auto; flex-direction: column; align-items: stretch; padding: 16px; }
+  .skill-title {
+    width: 100%; min-height: 0; justify-content: flex-start;
+    border-right: none; border-bottom: 1px solid #7c7a7a;
+    padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .skill-title p { font-size: 16px; }
+  .skills { width: 100%; min-width: 0; height: auto; justify-content: flex-start; gap: 12px; }
+  .skills > div { height: auto; padding: 10px; border-radius: 16px; }
+  .skills > div > img { width: 48px; height: 48px; object-fit: contain; }
+
+  /* Projects: stacked cards, no hover-expand */
+  .project-section { min-height: 0; padding: 56px 16px; }
+  .project-heading { padding: 0 8px 16px; }
+  .project-heading h3 { font-size: 2rem; margin-top: 0; }
+  .projects { height: auto; min-height: 0; flex-direction: column; align-items: stretch; gap: 16px; }
+  .project-card, .project-card:hover { width: 100%; height: auto; }
+  .project-card a { display: block; width: 100%; }
+  .project-card img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 12px; }
+
+  /* Education */
+  .education-section { margin: 56px auto; }
+
+  /* Contact + footer */
+  .contact-section {
+    flex-direction: column; align-items: stretch; min-height: 0;
+    padding: 56px 20px 0; gap: 8px;
+  }
+  .contact-section .contact-text, .contact-containt { width: 100%; }
+  .contact-section .contact-text .head-text h3 { font-size: 2rem; }
+  .contact-section .contact-text .head-text p { font-size: 16px; }
+  .contact-info { margin-bottom: 28px; }
+  .contact-info h3 { font-size: 22px; margin-bottom: 12px; }
+  .contact-info p { font-size: 16px; margin-bottom: 12px; overflow-wrap: anywhere; }
+  .social-media { padding-left: 0; gap: 14px; flex-wrap: wrap; }
+  .social-media a {
+    display: grid; place-items: center; width: 48px; height: 48px;
+    padding: 0; font-size: 22px;
+  }
+  .conact-info { margin: 24px 0 40px; }
+  form { width: 100%; }
+  .from-grp label { font-size: 16px; }
+  .from-grp input, textarea { font-size: 16px; } /* 16px stops iOS zoom-on-focus */
+  textarea {
+    height: 120px; padding: 10px 15px; border-radius: 10px;
+    border: 1px solid black; outline: none; font-family: inherit; resize: vertical;
+  }
+  form button { font-size: 18px; }
+  .footer {
+    position: static; width: auto; height: auto; margin: 0 -20px;
+    padding: 24px 16px 96px; /* bottom room for the floating nav */
+    flex-direction: column; text-align: center; gap: 6px;
+  }
+  .footer p:first-child, .footer p:last-child { font-size: 15px; }
+}
+
+
+/* ---------- 4. Phones: up to 600px ---------- */
+@media (max-width: 600px) {
+  .hero-img .hero-contant { padding: 56px 20px 0; }
+  .links { gap: 8px; padding: 6px 10px; }
+  nav .links a { width: 40px; height: 40px; }
+  .about-img { min-height: 300px; height: 46vh; }
+  .about-para h3, .skill-heading h3, .project-heading h3 { font-size: 1.8rem; }
+  .contact-section .contact-text .head-text h3 { font-size: 1.7rem; }
+}
+
+
+/* ---------- 5. Very small phones: up to 380px ---------- */
+@media (max-width: 380px) {
+  .left h2 { font-size: 3.4rem; }
+  .skills > div > img { width: 40px; height: 40px; }
+  .loader-count h2 { font-size: 1.5rem; text-align: center; }
+}
